@@ -20,8 +20,8 @@ export const CONFIG = {
 	APK_SIZE: "3.59 MB",
 	APK_PACKAGE_ID: 'id.sch.ujiancuy.cbt',
 
-  // Override manual URL Logo Resmi Kementerian Agama RI (kosongkan "" agar otomatis ambil dari API RUANG)
-  KEMENAG_LOGO_URL: '',
+  // Logo Resmi Kementerian Agama RI (aset lokal tetap)
+  KEMENAG_LOGO_URL: './assets/LOGO KEMENAG - PORTRAIT.png',
 
   // Tautan Aplikasi Internal (ganti dengan URL Netlify masing-masing saat produksi)
   RUANG_APP_URL: 'https://ruangmin10.vercel.app',
