@@ -7,8 +7,6 @@ export const CONFIG = {
   // Endpoint Google Apps Script (RUANG) untuk feed publik
   RUANG_API_URL:
     'https://script.google.com/macros/s/AKfycbwddIyRdM2Xxj4z5B1prSsWLGn6kQH4FAcghahm82F6RDfpVht2nmledcmMNQCxc1s/exec',
-	RUANG_APP_URL: 
-	'https://ruangmin10.vercel.app', // ganti dengan URL asli frontend RUANG
 
   // Endpoint Google Apps Script (Ujian Cuy) untuk validasi pengawas
   UJIAN_API_URL:
@@ -23,8 +21,8 @@ export const CONFIG = {
 	APK_PACKAGE_ID: 'id.sch.ujiancuy.cbt',
 
   // Tautan Aplikasi Internal (ganti dengan URL Netlify masing-masing saat produksi)
-  RUANG_APP_URL: '../RUANG/index.html',
-  PROCTOR_DASHBOARD_URL: '../UJIAN CUY/dashboard-pengawas/index.html',
+  RUANG_APP_URL: 'https://ruangmin10.vercel.app',
+  PROCTOR_DASHBOARD_URL: 'https://pengawasujian-taupe.vercel.app',
 
   // Mode Preview Lokal:
   // true  = gunakan data dummy realistis dari js/mock-data.js (tanpa perlu GAS live)
