@@ -66,6 +66,11 @@ export function bindStaticConfigLinks() {
     el.setAttribute('href', CONFIG.RUANG_APP_URL);
   });
 
+  const regSeparator = CONFIG.RUANG_APP_URL.includes('?') ? '&' : '?';
+  document.querySelectorAll('[data-ruang-register-link]').forEach((el) => {
+    el.setAttribute('href', `${CONFIG.RUANG_APP_URL}${regSeparator}register=1`);
+  });
+
   const mockNotice = document.getElementById('mockModeBadge');
   if (mockNotice) {
     mockNotice.classList.toggle('hidden', !CONFIG.USE_MOCK_DATA);
@@ -287,12 +292,51 @@ export function initGtkSearch() {
   });
 }
 
+function getGtkHierarchyRank(jabatan) {
+  const j = String(jabatan || '').trim().toLowerCase();
+  if (j === 'kamad' || j.includes('kepala madrasah')) return 1;
+  if (j === 'wakamad' || j.includes('wakil kepala')) return 2;
+  if (
+    j.includes('kaur') ||
+    j.includes('koordinator') ||
+    j.includes('kepala tata usaha')
+  ) {
+    return 3;
+  }
+  if (j.includes('guru kelas') || j.includes('wali kelas')) return 4;
+  if (j.includes('guru')) return 5;
+  if (j.includes('operator')) return 6;
+  return 7;
+}
+
+function extractClassOrder(jabatan) {
+  const txt = String(jabatan || '').toUpperCase();
+  const romanMap = { VI: 6, V: 5, IV: 4, III: 3, II: 2, I: 1 };
+  const mRoman = txt.match(/\b(VI|IV|V|III|II|I)\b/);
+  if (mRoman && romanMap[mRoman[1]]) return romanMap[mRoman[1]];
+  const mNum = txt.match(/\b([1-6])\b/);
+  if (mNum) return Number(mNum[1]);
+  return 99;
+}
+
 function renderGtkDirectory(gtkList) {
   const grid = document.getElementById('gtkGrid');
   const countEl = document.getElementById('gtkVisibleCount');
   if (!grid) return;
 
-  const filtered = gtkList.filter((item) => {
+  const sorted = [...gtkList].sort((a, b) => {
+    const rankA = getGtkHierarchyRank(a.jabatan);
+    const rankB = getGtkHierarchyRank(b.jabatan);
+    if (rankA !== rankB) return rankA - rankB;
+    if (rankA === 4) {
+      const clsA = extractClassOrder(a.jabatan);
+      const clsB = extractClassOrder(b.jabatan);
+      if (clsA !== clsB) return clsA - clsB;
+    }
+    return a.nama.localeCompare(b.nama, 'id');
+  });
+
+  const filtered = sorted.filter((item) => {
     if (!gtkSearchQuery) return true;
     return (
       item.nama.toLowerCase().includes(gtkSearchQuery) ||
@@ -315,6 +359,7 @@ function renderGtkDirectory(gtkList) {
 
   grid.innerHTML = filtered
     .map((item) => {
+      const isKamad = getGtkHierarchyRank(item.jabatan) === 1;
       const initials = item.nama
         .split(' ')
         .filter(Boolean)
@@ -322,16 +367,40 @@ function renderGtkDirectory(gtkList) {
         .map((w) => w[0]?.toUpperCase() || '')
         .join('');
 
-      return `
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 flex items-center gap-3.5 hover:border-emerald-300 hover:shadow-sm transition">
-          <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-800 font-bold text-sm flex items-center justify-center shrink-0">
+      const avatarClass = isKamad
+        ? 'bg-amber-100 border-amber-300 text-amber-900'
+        : 'bg-emerald-50 border-emerald-200/70 text-emerald-800';
+
+      const avatarHtml = item.foto_url
+        ? `<img
+            src="${escapeHtml(item.foto_url)}"
+            alt="${escapeHtml(item.nama)}"
+            loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+            class="w-12 h-12 rounded-full object-cover border ${isKamad ? 'border-amber-400 ring-2 ring-amber-200' : 'border-emerald-200'} shrink-0"
+          />
+          <div style="display:none" class="w-12 h-12 rounded-full border ${avatarClass} font-bold text-sm items-center justify-center shrink-0">
             ${escapeHtml(initials || 'G')}
-          </div>
-          <div class="min-w-0">
-            <h4 class="font-semibold text-slate-900 text-sm truncate" title="${escapeHtml(item.nama)}">
-              ${escapeHtml(item.nama)}
-            </h4>
-            <p class="text-xs text-emerald-700 font-medium truncate mt-0.5" title="${escapeHtml(item.jabatan)}">
+          </div>`
+        : `<div class="w-12 h-12 rounded-full border ${avatarClass} font-bold text-sm flex items-center justify-center shrink-0">
+            ${escapeHtml(initials || 'G')}
+          </div>`;
+
+      return `
+        <div class="bg-white rounded-2xl border ${isKamad ? 'border-amber-300/90 ring-1 ring-amber-200/60 bg-gradient-to-br from-white to-amber-50/40' : 'border-slate-200/90 hover:border-emerald-300'} p-4 flex items-center gap-3.5 hover:shadow-sm transition">
+          ${avatarHtml}
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <h4 class="font-semibold text-slate-900 text-sm truncate" title="${escapeHtml(item.nama)}">
+                ${escapeHtml(item.nama)}
+              </h4>
+              ${
+                isKamad
+                  ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200 shrink-0">Pimpinan</span>`
+                  : ''
+              }
+            </div>
+            <p class="text-xs ${isKamad ? 'text-amber-800 font-semibold' : 'text-emerald-700 font-medium'} truncate mt-0.5" title="${escapeHtml(item.jabatan)}">
               ${escapeHtml(item.jabatan)}
             </p>
           </div>

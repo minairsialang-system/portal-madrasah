@@ -313,17 +313,26 @@
             </p>
           </div>
 
-          <div class="w-full md:w-80">
-            <div class="relative">
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input
-                id="gtkSearchInput"
-                type="search"
-                placeholder="Cari nama guru atau jabatan..."
-                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600"
-              />
+          <div class="w-full md:w-auto flex flex-col sm:flex-row sm:items-center gap-3">
+            <div class="w-full sm:w-72">
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input
+                  id="gtkSearchInput"
+                  type="search"
+                  placeholder="Cari nama guru atau jabatan..."
+                  class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600"
+                />
+              </div>
+              <p id="gtkVisibleCount" class="mt-1.5 text-xs text-slate-500 sm:text-right"></p>
             </div>
-            <p id="gtkVisibleCount" class="mt-1.5 text-xs text-slate-500 text-right"></p>
+            <a
+              data-ruang-register-link
+              href="#"
+              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold transition shrink-0 self-start sm:self-start">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <span>Registrasi / Update Profil GTK</span>
+            </a>
           </div>
         </div>
 

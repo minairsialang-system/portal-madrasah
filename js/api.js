@@ -52,7 +52,8 @@ function normalizeFeedPayload(raw) {
     gtk_publik: Array.isArray(data.gtk_publik)
       ? data.gtk_publik.map((g) => ({
           nama: String(g.nama || '').trim(),
-          jabatan: String(g.jabatan || '-').trim()
+          jabatan: String(g.jabatan || '-').trim(),
+          foto_url: normalizeDriveImageUrl(g.foto_url || '')
         }))
       : [],
     berita_humas: berita.map((b) => ({

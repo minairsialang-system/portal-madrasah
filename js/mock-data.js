@@ -42,18 +42,18 @@ export const MOCK_PUBLIC_FEED = {
     total_kegiatan: 45
   },
   gtk_publik: [
-    { nama: 'Drs. H. Syamsul Bahri, M.Pd', jabatan: 'Kepala Madrasah' },
-    { nama: 'Agus Salim Hasibuan, S.Pd.I', jabatan: 'Guru Kelas VI / Koordinator IT' },
-    { nama: 'Cut Nurhayati, S.Pd.I', jabatan: 'Guru Kelas VI A' },
-    { nama: 'Muhammad Ridwan, S.Pd', jabatan: 'Guru Kelas V A' },
-    { nama: 'Siti Rahmawati, S.Pd.I', jabatan: 'Guru Kelas V B' },
-    { nama: 'Zulkifli, S.Ag', jabatan: 'Guru Al-Qur\'an Hadits' },
-    { nama: 'Nurlaila, S.Pd', jabatan: 'Guru Kelas IV A' },
-    { nama: 'Fajar Siddiq, S.Pd', jabatan: 'Guru PJOK' },
-    { nama: 'Rina Marlina, S.Pd.I', jabatan: 'Guru Kelas III A' },
-    { nama: 'Dewi Sartika, S.Pd', jabatan: 'Guru Kelas II A' },
-    { nama: 'Maulida Sari, S.Pd', jabatan: 'Guru Kelas I A' },
-    { nama: 'Hendra Gunawan, S.Kom', jabatan: 'Operator & Tenaga Kependidikan' }
+    { nama: 'Drs. H. Syamsul Bahri, M.Pd', jabatan: 'Kamad', foto_url: '' },
+    { nama: 'Cut Nurhayati, S.Pd.I', jabatan: 'Wakamad', foto_url: '' },
+    { nama: 'Agus Salim Hasibuan, S.Pd.I', jabatan: 'Kaur Kurikulum', foto_url: '' },
+    { nama: 'Zulkifli, S.Ag', jabatan: 'Kaur Kesiswaan', foto_url: '' },
+    { nama: 'Maulida Sari, S.Pd', jabatan: 'Guru Kelas I A', foto_url: '' },
+    { nama: 'Dewi Sartika, S.Pd', jabatan: 'Guru Kelas II A', foto_url: '' },
+    { nama: 'Rina Marlina, S.Pd.I', jabatan: 'Guru Kelas III A', foto_url: '' },
+    { nama: 'Nurlaila, S.Pd', jabatan: 'Guru Kelas IV A', foto_url: '' },
+    { nama: 'Muhammad Ridwan, S.Pd', jabatan: 'Guru Kelas V A', foto_url: '' },
+    { nama: 'Siti Rahmawati, S.Pd.I', jabatan: 'Guru Kelas VI A', foto_url: '' },
+    { nama: 'Fajar Siddiq, S.Pd', jabatan: 'Guru Mapel PJOK', foto_url: '' },
+    { nama: 'Hendra Gunawan, S.Kom', jabatan: 'Operator', foto_url: '' }
   ],
   berita_humas: [
     {
