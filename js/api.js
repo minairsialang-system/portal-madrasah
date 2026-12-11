@@ -41,6 +41,7 @@ function normalizeFeedPayload(raw) {
       alamat:
         data.profil?.alamat || 'Jl. Perdagangan No.56, Air Sialang Hilir, Aceh Selatan',
       tahun_pelajaran: data.profil?.tahun_pelajaran || '2026/2027',
+      logo_kemenag_url: normalizeDriveImageUrl(data.profil?.logo_kemenag_url || ''),
       logo_madrasah_url: normalizeDriveImageUrl(data.profil?.logo_madrasah_url || '')
     },
     statistik: {

@@ -71,18 +71,43 @@ export function bindStaticConfigLinks() {
     el.setAttribute('href', `${CONFIG.RUANG_APP_URL}${regSeparator}register=1`);
   });
 
-  if (CONFIG.KEMENAG_LOGO_URL) {
-    const favicon = document.getElementById('portalFavicon');
-    if (favicon) favicon.setAttribute('href', CONFIG.KEMENAG_LOGO_URL);
-    document.querySelectorAll('[data-kemenag-logo]').forEach((img) => {
-      img.setAttribute('src', CONFIG.KEMENAG_LOGO_URL);
-    });
-  }
-
   const mockNotice = document.getElementById('mockModeBadge');
   if (mockNotice) {
     mockNotice.classList.toggle('hidden', !CONFIG.USE_MOCK_DATA);
   }
+
+  applyPortalLogos(null);
+}
+
+function applyPortalLogos(profil) {
+  const manualLogo = String(CONFIG.KEMENAG_LOGO_URL || '').trim();
+  const feedLogo = String(profil?.logo_kemenag_url || profil?.logo_madrasah_url || '').trim();
+  const resolvedLogoUrl = manualLogo || feedLogo;
+
+  const favicon = document.getElementById('portalFavicon');
+  if (favicon && resolvedLogoUrl) {
+    favicon.setAttribute('href', resolvedLogoUrl);
+  }
+
+  document.querySelectorAll('[data-kemenag-logo]').forEach((img) => {
+    const fallbackEl = img.nextElementSibling;
+    if (!resolvedLogoUrl) {
+      img.classList.add('hidden');
+      img.removeAttribute('src');
+      if (fallbackEl) fallbackEl.classList.remove('hidden');
+      return;
+    }
+
+    img.onload = () => {
+      img.classList.remove('hidden');
+      if (fallbackEl) fallbackEl.classList.add('hidden');
+    };
+    img.onerror = () => {
+      img.classList.add('hidden');
+      if (fallbackEl) fallbackEl.classList.remove('hidden');
+    };
+    img.setAttribute('src', resolvedLogoUrl);
+  });
 }
 
 export function renderPublicFeed(feed) {
@@ -131,6 +156,8 @@ function renderProfilAndStats(feed) {
   if (nsmEl) nsmEl.textContent = profil.nsm || '-';
   const npsnEl = document.getElementById('profilNpsn');
   if (npsnEl) npsnEl.textContent = profil.npsn || '-';
+
+  applyPortalLogos(profil);
 
   const statMap = {
     statTotalGtk: statistik.total_gtk,
