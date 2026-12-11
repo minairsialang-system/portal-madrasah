@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal Resmi &amp; Pusat Ujian Terpadu — MIN 10 Aceh Selatan</title>
+  <link id="portalFavicon" rel="icon" type="image/svg+xml" href="./assets/logo-kemenag.svg" />
   <meta
     name="description"
     content="Portal resmi MIN 10 Aceh Selatan: Profil madrasah, informasi kegiatan humas, direktori GTK publik, dan Pusat Unduhan Aplikasi CBT Ujian Cuy."
@@ -44,9 +45,26 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
       <!-- Brand -->
       <a href="#beranda" class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-600 flex items-center justify-center text-white shadow-md shadow-emerald-900/15 shrink-0 overflow-hidden">
-          <img id="navbarLogoImg" src="" alt="Logo Madrasah" class="hidden w-full h-full object-contain bg-white p-1" />
-          <i id="navbarLogoFallback" data-lucide="graduation-cap" class="w-5 h-5"></i>
+        <div class="w-11 h-11 rounded-xl bg-white border border-emerald-200/80 flex items-center justify-center p-1 shadow-xs shrink-0 overflow-hidden">
+          <img
+            id="navbarLogoImg"
+            data-kemenag-logo
+            src="./assets/logo-kemenag.svg"
+            alt="Logo Kementerian Agama RI"
+            onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');"
+            class="w-full h-full object-contain"
+          />
+          <svg
+            id="navbarLogoFallback"
+            class="hidden w-7 h-7 text-emerald-700"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true">
+            <path d="M12 2L20 6.5V17.5L12 22L4 17.5V6.5L12 2Z" />
+            <path d="M8 10.5C9.5 9.8 11 10.2 12 11.2C13 10.2 14.5 9.8 16 10.5V15C14.5 14.3 13 14.7 12 15.7C11 14.7 9.5 14.3 8 15V10.5Z" />
+          </svg>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
@@ -594,8 +612,25 @@
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div class="md:col-span-6">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0">
-              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            <div class="w-11 h-11 rounded-xl bg-white/95 border border-emerald-500/30 flex items-center justify-center p-1 shrink-0 overflow-hidden shadow-sm">
+              <img
+                id="footerLogoImg"
+                data-kemenag-logo
+                src="./assets/logo-kemenag.svg"
+                alt="Logo Kementerian Agama RI"
+                onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');"
+                class="w-full h-full object-contain"
+              />
+              <svg
+                class="hidden w-7 h-7 text-emerald-700"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true">
+                <path d="M12 2L20 6.5V17.5L12 22L4 17.5V6.5L12 2Z" />
+                <path d="M8 10.5C9.5 9.8 11 10.2 12 11.2C13 10.2 14.5 9.8 16 10.5V15C14.5 14.3 13 14.7 12 15.7C11 14.7 9.5 14.3 8 15V10.5Z" />
+              </svg>
             </div>
             <div>
               <h3 data-madrasah-name class="text-base font-extrabold text-white">MIN 10 Aceh Selatan</h3>

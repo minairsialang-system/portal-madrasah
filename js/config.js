@@ -20,6 +20,9 @@ export const CONFIG = {
 	APK_SIZE: "3.59 MB",
 	APK_PACKAGE_ID: 'id.sch.ujiancuy.cbt',
 
+  // Logo Resmi Kementerian Agama RI untuk header, footer, dan favicon portal
+  KEMENAG_LOGO_URL: './assets/logo-kemenag.svg',
+
   // Tautan Aplikasi Internal (ganti dengan URL Netlify masing-masing saat produksi)
   RUANG_APP_URL: 'https://ruangmin10.vercel.app',
   PROCTOR_DASHBOARD_URL: 'https://pengawasujian-taupe.vercel.app',

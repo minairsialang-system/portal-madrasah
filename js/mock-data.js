@@ -33,6 +33,7 @@ export const MOCK_PUBLIC_FEED = {
     npsn: '60703010',
     alamat: 'Jl. Perdagangan No.56, Air Sialang Hilir, Aceh Selatan',
     tahun_pelajaran: '2026/2027',
+    // Tetap dipisah dari logo resmi Kemenag pada navbar/footer portal
     logo_madrasah_url: ''
   },
   statistik: {

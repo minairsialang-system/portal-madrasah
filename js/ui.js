@@ -71,6 +71,14 @@ export function bindStaticConfigLinks() {
     el.setAttribute('href', `${CONFIG.RUANG_APP_URL}${regSeparator}register=1`);
   });
 
+  if (CONFIG.KEMENAG_LOGO_URL) {
+    const favicon = document.getElementById('portalFavicon');
+    if (favicon) favicon.setAttribute('href', CONFIG.KEMENAG_LOGO_URL);
+    document.querySelectorAll('[data-kemenag-logo]').forEach((img) => {
+      img.setAttribute('src', CONFIG.KEMENAG_LOGO_URL);
+    });
+  }
+
   const mockNotice = document.getElementById('mockModeBadge');
   if (mockNotice) {
     mockNotice.classList.toggle('hidden', !CONFIG.USE_MOCK_DATA);
@@ -123,22 +131,6 @@ function renderProfilAndStats(feed) {
   if (nsmEl) nsmEl.textContent = profil.nsm || '-';
   const npsnEl = document.getElementById('profilNpsn');
   if (npsnEl) npsnEl.textContent = profil.npsn || '-';
-
-  if (profil.logo_madrasah_url) {
-    const logoImg = document.getElementById('navbarLogoImg');
-    const logoFallback = document.getElementById('navbarLogoFallback');
-    if (logoImg && logoFallback) {
-      logoImg.src = profil.logo_madrasah_url;
-      logoImg.onload = () => {
-        logoImg.classList.remove('hidden');
-        logoFallback.classList.add('hidden');
-      };
-      logoImg.onerror = () => {
-        logoImg.classList.add('hidden');
-        logoFallback.classList.remove('hidden');
-      };
-    }
-  }
 
   const statMap = {
     statTotalGtk: statistik.total_gtk,
