@@ -27,7 +27,7 @@ export const CONFIG = {
   // Mode Preview Lokal:
   // true  = gunakan data dummy realistis dari js/mock-data.js (tanpa perlu GAS live)
   // false = tarik data langsung dari RUANG_API_URL & validasi pengawas via UJIAN_API_URL
-  USE_MOCK_DATA: true,
+  USE_MOCK_DATA: false,
 
   // Cache localStorage (15 menit)
   CACHE_KEY_FEED: 'portal_min10_public_feed_v1',
