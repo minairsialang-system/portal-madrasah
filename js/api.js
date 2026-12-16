@@ -96,18 +96,30 @@ function writeLocalCache(data) {
   }
 }
 
+let supabaseClient = null;
+function getPortalSupabase() {
+  if (!CONFIG.SUPABASE_URL || CONFIG.SUPABASE_URL.includes('YOUR_PROJECT_ID') || !CONFIG.SUPABASE_ANON_KEY || CONFIG.SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY')) {
+    throw new Error('SUPABASE_URL dan SUPABASE_ANON_KEY belum diisi di js/config.js');
+  }
+  if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+    throw new Error('SDK Supabase JS belum dimuat.');
+  }
+  if (!supabaseClient) {
+    supabaseClient = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+  }
+  return supabaseClient;
+}
+
 async function fetchLivePublicFeed() {
-  const params = new URLSearchParams({ action: 'get_public_feed' });
-  const url = `${CONFIG.RUANG_API_URL}?${params.toString()}`;
-  const response = await fetch(url, { method: 'GET' });
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status} saat mengambil data RUANG`);
+  const client = getPortalSupabase();
+  const { data, error } = await client.rpc('get_public_feed');
+  if (error) {
+    throw new Error(`Supabase RPC error: ${error.message}`);
   }
-  const json = await response.json();
-  if (json.status !== 'success') {
-    throw new Error(json.message || 'Respons API RUANG tidak valid');
+  if (!data || data.status !== 'success') {
+    throw new Error(data?.message || 'Respons RPC get_public_feed tidak valid');
   }
-  return normalizeFeedPayload(json);
+  return normalizeFeedPayload(data);
 }
 
 /**

@@ -4,7 +4,11 @@
  */
 
 export const CONFIG = {
-  // Endpoint Google Apps Script (RUANG) untuk feed publik
+  // Konfigurasi Supabase (Isi Project URL & Anon Key dari Supabase Dashboard -> Project Settings -> API)
+  SUPABASE_URL: 'https://eimqdreobrpmmcksttef.supabase.co/rest/v1/',
+  SUPABASE_ANON_KEY: 'sb_publishable_bfwLYs19cTfFilsArpXgXQ_nNvYF7ZD',
+
+  // Endpoint Google Apps Script (RUANG) untuk feed publik (Legacy fallback)
   RUANG_API_URL:
     'https://script.google.com/macros/s/AKfycbwddIyRdM2Xxj4z5B1prSsWLGn6kQH4FAcghahm82F6RDfpVht2nmledcmMNQCxc1s/exec',
 

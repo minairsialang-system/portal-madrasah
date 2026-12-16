@@ -130,7 +130,7 @@ async function handleVerifySubmit(e) {
 
   if (CONFIG.USE_MOCK_DATA) {
     showError(
-      'Mode Preview Lokal aktif (USE_MOCK_DATA = true). Ubah ke false di js/config.js untuk validasi server-side ke Google Apps Script.'
+      'Mode Preview Lokal aktif (USE_MOCK_DATA = true). Ubah ke false di js/config.js untuk validasi server-side ke Supabase.'
     );
     return;
   }
@@ -139,24 +139,25 @@ async function handleVerifySubmit(e) {
   setSubmitting(true);
 
   try {
-    const params = new URLSearchParams({
-      action: 'verify_proctor',
-      key
-    });
-    const res = await fetch(`${CONFIG.UJIAN_API_URL}?${params.toString()}`, {
-      method: 'GET'
-    });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}`);
+    if (!CONFIG.SUPABASE_URL || CONFIG.SUPABASE_URL.includes('YOUR_PROJECT_ID') || !CONFIG.SUPABASE_ANON_KEY || CONFIG.SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY')) {
+      throw new Error('SUPABASE_URL dan SUPABASE_ANON_KEY belum diisi di js/config.js');
     }
-    const data = await res.json();
+    if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+      throw new Error('SDK Supabase JS belum dimuat.');
+    }
 
-    if ((data.status === 'ok' || data.status === 'success') && data.valid === true) {
+    const client = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+    const { data: isValid, error } = await client.rpc('verify_proctor_password', {
+      input_key: key
+    });
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    if (isValid === true) {
       failedAttempts = 0;
       const targetUrl = new URL(CONFIG.PROCTOR_DASHBOARD_URL, window.location.href);
-      if (data.token) {
-        targetUrl.searchParams.set('proctor_token', data.token);
-      }
+      targetUrl.searchParams.set('verified', '1');
       window.location.href = targetUrl.toString();
       return;
     }
@@ -167,12 +168,11 @@ async function handleVerifySubmit(e) {
       syncLockoutState();
     } else {
       showError(
-        data.message ||
-          `Kata sandi pengawas salah. Sisa percobaan: ${MAX_ATTEMPTS - failedAttempts}x.`
+        `Kata sandi pengawas salah. Sisa percobaan: ${MAX_ATTEMPTS - failedAttempts}x.`
       );
     }
   } catch (err) {
-    showError(`Gagal terhubung ke server verifikasi: ${err?.message || 'Network error'}`);
+    showError(`Gagal terhubung ke server verifikasi Supabase: ${err?.message || 'Network error'}`);
   } finally {
     if (lockoutUntil <= Date.now()) {
       setSubmitting(false);
